@@ -74,7 +74,7 @@ function tampilkan(h) {
     ['IQR', 'Q3 − Q1', fmt(h.iqr)],
     ['Deteksi Outlier', 'x < Q1 − 1,5×IQR atau x > Q3 + 1,5×IQR', h.outlier.length + ' outlier']
   ];
-  $('tabelBody').innerHTML = baris.map((b, i) => `<tr><td>${i + 1}</td><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td></tr>`).join('');
+  $('tabelBody').innerHTML = baris.map((b, i) => `<tr><td data-label="No">${i + 1}</td><td data-label="Ukuran">${b[0]}</td><td data-label="Keterangan">${b[1]}</td><td data-label="Hasil">${b[2]}</td></tr>`).join('');
   $('catatanMetode').textContent = `Metode: varians & standar deviasi ${nm} (pembagi ${nA}). Kuartil: median separuh bawah dan separuh atas data (median dikeluarkan bila n ganjil).`;
 
   $('outlier').innerHTML = `<p>Jumlah outlier: <b>${h.outlier.length}</b></p>
