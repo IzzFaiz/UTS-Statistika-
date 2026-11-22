@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistika App - Statistika Deskriptif</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="brand">📊 Statistika App</div>
+  <h1>Statistika Deskriptif</h1>
+  <p>Masukkan data numerik secara manual atau unggah file CSV, lalu hitung 14 ukuran statistik dan lihat visualisasinya secara otomatis.</p>
+</header>
+
+<main class="container">
+  <!-- B. INPUT DATA -->
+  <section class="card">
+    <h2>📝 Input Data</h2>
+    <textarea id="inputManual" rows="5" placeholder="Contoh: 70, 80, 75, 90, 85 (pisahkan dengan koma, spasi, titik koma, atau baris baru; gunakan titik untuk desimal)"></textarea>
+    <div class="row">
+      <label class="btn btn-ghost" for="inputCsv">📁 Unggah CSV</label>
+      <input type="file" id="inputCsv" accept=".csv,text/csv" hidden>
+      <span id="infoFile" class="muted">Belum ada file</span>
+    </div>
+    <div class="row">
+      <span>Metode varians &amp; standar deviasi:</span>
+      <label><input type="radio" name="metode" value="populasi" checked> Populasi (÷ n)</label>
+      <label><input type="radio" name="metode" value="sampel"> Sampel (÷ n−1)</label>
+    </div>
+    <div class="row">
+      <button id="btnProses" class="btn">⚙️ Proses Data</button>
+      <button id="btnReset" class="btn btn-ghost">🔄 Reset</button>
+      <button id="btnContoh" class="btn btn-ghost">🧪 Data Contoh</button>
+    </div>
+    <div id="pesan" class="pesan" role="alert"></div>
+  </section>
+
+  <div id="hasil" hidden>
+    <!-- C. RINGKASAN -->
+    <section>
+      <h2 class="judul">📌 Ringkasan Statistik</h2>
+      <div id="ringkasan" class="grid"></div>
+    </section>
+
+    <!-- D. TABEL LENGKAP -->
+    <section class="card">
+      <h2>📋 Hasil Perhitungan Lengkap</h2>
+      <p id="catatanMetode" class="muted"></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>No</th><th>Ukuran Statistik</th><th>Rumus / Keterangan</th><th>Hasil</th></tr></thead>
+          <tbody id="tabelBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- E. VISUALISASI -->
+    <section class="card">
+      <h2>📈 Visualisasi Data</h2>
+      <div class="charts">
+        <div><h3>Histogram</h3><div class="chartbox"><canvas id="histogram"></canvas></div></div>
+        <div><h3>Boxplot</h3><div class="chartbox"><canvas id="boxplot"></canvas></div></div>
+      </div>
+      <p class="muted">Histogram: sumbu X = rentang nilai (jumlah kelas aturan Sturges), sumbu Y = frekuensi. Boxplot: kotak = Q1–Q3, garis tengah = median, garis tipis (whisker) = nilai terkecil/terbesar yang bukan outlier, titik merah = outlier.</p>
+    </section>
+
+    <!-- F. OUTLIER -->
+    <section class="card">
+      <h2>🚨 Deteksi Outlier (Metode IQR)</h2>
+      <div id="outlier"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">Statistika App · Projek UTS Statistika</footer>
+
+<!-- Urutan penting: pustaka dulu, baru file buatan sendiri -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="js/statistika.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
