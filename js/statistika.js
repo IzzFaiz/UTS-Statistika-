@@ -1,10 +1,12 @@
 /* statistika.js - seluruh rumus statistik deskriptif (tanpa DOM) */
+/* total dan mean */
 const Statistika = (() => {
   const urutkan = a => [...a].sort((x, y) => x - y);
   const jumlah  = a => a.reduce((s, v) => s + v, 0);
   const rata    = a => jumlah(a) / a.length;
 
   // Median dari array yang SUDAH terurut
+  // Median dan modus
   function medianUrut(s) {
     const n = s.length, m = Math.floor(n / 2);
     return n % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -22,6 +24,7 @@ const Statistika = (() => {
   }
 
   // Kuartil: median separuh bawah & separuh atas (median dibuang bila n ganjil)
+  // Kuartil dan outlier
   function kuartil(s) {
     const n = s.length;
     if (n === 1) return { q1: s[0], q3: s[0] };
@@ -30,6 +33,7 @@ const Statistika = (() => {
   }
 
   // Varians: tipe 'populasi' (÷n) atau 'sampel' (÷n-1). null bila sampel dengan n<2
+  // Varians dan SD
   function varians(a, tipe) {
     const n = a.length;
     if (tipe === 'sampel' && n < 2) return null;
