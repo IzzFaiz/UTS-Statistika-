@@ -8,6 +8,7 @@ const tipeVarians = () => document.querySelector('input[name="metode"]:checked')
 function tampilPesan(teks, jenis) { const p = $('pesan'); p.textContent = teks; p.className = 'pesan ' + (jenis || ''); }
 
 // Ubah token teks menjadi angka; kembalikan { angka, salah }
+// validasi input
 function ambilAngka(token) {
   const angka = [], salah = [];
   token.forEach(t => {
