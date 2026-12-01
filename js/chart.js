@@ -1,4 +1,5 @@
 /* chart.js (milik sendiri) - histogram & boxplot memakai pustaka Chart.js */
+// Format tampilan dan penghubung
 const Grafik = (() => {
   let hist = null, box = null;
   const fmt = x => Number(x.toFixed(2)).toLocaleString('id-ID');
@@ -8,6 +9,7 @@ const Grafik = (() => {
 
   function histogram(canvas, h) {
     const s = h.urut, n = s.length;
+    // histogram dan boxplot
     const k = h.min === h.max ? 1 : Math.max(1, Math.ceil(1 + 3.322 * Math.log10(n))); // aturan Sturges
     const lebar = (h.max - h.min) / k || 1;
     const frek = new Array(k).fill(0), label = [];
