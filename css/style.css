@@ -73,3 +73,20 @@ html,body{max-width:100%;overflow-x:hidden}
 .container>*,.card,.charts>*,.chartbox{min-width:0;max-width:100%}
 .scroll{max-width:100%}
 canvas{max-width:100%}
+
+/* ===== Langkah Pengerjaan ===== */
+.langkah{margin-top:14px}
+.lk{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.lk summary{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;list-style:none;font-weight:600}
+.lk summary::-webkit-details-marker{display:none}
+.lk summary::after{content:"+";margin-left:4px;color:var(--muted);font-weight:700}
+.lk[open] summary::after{content:"\2212"}
+.lk-no{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:13px}
+.lk-j{flex:1 1 auto}
+.lk-h{color:var(--primary);font-weight:800;text-align:right;word-break:break-word;max-width:45%}
+.lk-isi{padding:2px 16px 14px 54px;font-size:14px;word-break:break-word}
+.lk-isi p{margin:6px 0}
+.lk-isi ul{margin:6px 0;padding-left:18px}
+.lk-isi li{margin:2px 0}
+.lk-hasil{display:inline-block;background:var(--primary-soft);color:var(--primary);font-weight:700;padding:1px 10px;border-radius:6px}
+@media(max-width:720px){.lk-isi{padding-left:16px}}
