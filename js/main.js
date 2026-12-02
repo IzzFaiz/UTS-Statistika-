@@ -8,7 +8,6 @@ const tipeVarians = () => document.querySelector('input[name="metode"]:checked')
 function tampilPesan(teks, jenis) { const p = $('pesan'); p.textContent = teks; p.className = 'pesan ' + (jenis || ''); }
 
 // Ubah token teks menjadi angka; kembalikan { angka, salah }
-// validasi input
 function ambilAngka(token) {
   const angka = [], salah = [];
   token.forEach(t => {
@@ -82,6 +81,7 @@ function tampilkan(h) {
     <p>Batas bawah: <b>${fmt(h.batasBawah)}</b> &nbsp;|&nbsp; Batas atas: <b>${fmt(h.batasAtas)}</b></p>
     <p>${h.outlier.length ? h.outlier.map(v => `<span class="badge">${fmt(v)}</span>`).join('') : 'Tidak ada outlier terdeteksi.'}</p>`;
 
+  Langkah.render(h, $('langkah'), $('btnLangkah'));
   $('hasil').hidden = false;
   Grafik.histogram($('histogram'), h);
   Grafik.boxplot($('boxplot'), h);
@@ -92,10 +92,11 @@ function reset() {
   $('inputManual').value = ''; $('inputCsv').value = ''; dataCsv = null;
   $('infoFile').textContent = 'Belum ada file';
   document.querySelector('input[value="populasi"]').checked = true;
-  $('hasil').hidden = true; $('ringkasan').innerHTML = ''; $('tabelBody').innerHTML = ''; $('outlier').innerHTML = '';
+  $('hasil').hidden = true; $('ringkasan').innerHTML = ''; $('tabelBody').innerHTML = ''; $('outlier').innerHTML = ''; $('langkah').innerHTML = '';
   Grafik.hapus(); tampilPesan('', '');
 }
 
 $('btnProses').addEventListener('click', proses);
 $('btnReset').addEventListener('click', reset);
+$('btnLangkah').addEventListener('click', () => Langkah.toggle($('btnLangkah'), $('langkah')));
 $('btnContoh').addEventListener('click', () => { $('inputManual').value = '70, 80, 75, 90, 85, 80, 95, 75, 85, 90'; tampilPesan('Data contoh dimuat. Klik "Proses Data".', 'ok'); });
